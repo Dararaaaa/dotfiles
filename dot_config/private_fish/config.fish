@@ -9,3 +9,16 @@ if status is-interactive
 
   # Commands to run in interactive sessions can go here
 end
+
+set -gx NVM_DIR "$HOME/.nvm"
+if test -f "$NVM_DIR/alias/default"
+    set -l default_ver (cat "$NVM_DIR/alias/default")
+    # 兼容 lts/* 等别名，匹配 versions/node 下的实际目录
+    set -l node_bin (ls -d $NVM_DIR/versions/node/*$default_ver*/bin 2>/dev/null | tail -n 1)
+    if test -z "$node_bin"
+        set node_bin (ls -d $NVM_DIR/versions/node/*/bin 2>/dev/null | tail -n 1)
+    end
+    if test -d "$node_bin"
+        fish_add_path $node_bin
+    end
+end
