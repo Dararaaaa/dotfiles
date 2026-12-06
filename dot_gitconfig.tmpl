@@ -1,6 +1,6 @@
 [user]
 	name = Dararaaaa
-	email = lovechuu@protonmail.com
+	email = jasperakari+github@gmail.com
 [http]
 	version = HTTP/1.1
 	postBuffer = 524288000
@@ -23,11 +23,13 @@
 [credential]
 	helper = manager
 [credential "helperselector"]
-	selected = manager
+        selected = manager
+[core]
+        sshCommand = F:/ProgramData/scoop/shims/ssh.exe
 {{- end }}
 [pull]
-	rebase = false
+rebase = false
 {{- if eq .chezmoi.os "windows" }}
 [credential "https://gitee.com"]
-	provider = generic
+provider = generic
 {{- end }}
